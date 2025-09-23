@@ -4,6 +4,20 @@
             "name": "Flutter",
             "type": "dart",
             "request": "launch",
+            "program": "lib/main.dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "Release",
+            "type": "dart",
+            "request": "launch",
+            "program": "lib/main.dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "Debug",
+            "type": "dart",
+            "request": "launch",
             "program": "lib/main.dart"
         }
     ]

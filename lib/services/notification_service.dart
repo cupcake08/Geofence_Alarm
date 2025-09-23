@@ -1,5 +1,5 @@
+import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:vibration/vibration.dart';
 
 class NotificationService {
   static final FlutterLocalNotificationsPlugin _notificationsPlugin =
@@ -20,9 +20,11 @@ class NotificationService {
   }
 
   static Future<void> triggerAlarm(String message) async {
-    if (await Vibration.hasVibrator()) {
-      Vibration.vibrate(pattern: [500, 1000, 500, 2000]);
-    }
+    FlutterAlarmClock.createAlarm(
+      hour: DateTime.now().hour,
+      minutes: DateTime.now().minute,
+      title: 'Geofence Alert!',
+    );
 
     const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
       'alarm_channel',
@@ -51,7 +53,6 @@ class NotificationService {
   }
 
   static void dismissAlarm() {
-    Vibration.cancel();
     _notificationsPlugin.cancel(_alarmNotificationId);
   }
 }
